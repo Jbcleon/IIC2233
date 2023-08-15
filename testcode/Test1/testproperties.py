@@ -111,3 +111,6 @@ puente.personas += 5
 print(f"Hay {puente.personas} personas en el puente.")
 puente.personas -= 15
 print(f"Hay {puente.personas} personas en el puente.")
+
+
+print(puente.personas)
