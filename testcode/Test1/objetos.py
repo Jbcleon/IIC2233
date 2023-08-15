@@ -23,7 +23,7 @@ class Auto:
 
     def __modificar_ubicacion(self):
         print("Calcula nueva ubicación")
-        self.__ubicacion = (
+        self._ubicacion = (
             self._ubicacion[0] + 0.01, self._ubicacion[1] - 0.01)
 
 
