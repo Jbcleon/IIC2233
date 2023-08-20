@@ -14,7 +14,10 @@ class Puroguragotchi(Progragotchi):
         super().__init__(nombre, edad, peso, hambre)
 
     def obtener_vida(self):
-        return 100-self.peso*self.hambre
+        vida = 100-self.peso*self.hambre
+        if vida < 0:
+            vida = 0
+        return vida
 
     def __gt__(self, otro):
         return self.obtener_vida() > otro.obtener_vida()
@@ -26,9 +29,12 @@ class Tamaprogra(Progragotchi):
 
     def obtener_vida(self):
         if self.edad < 50:
-            return 100-self.edad*self.hambre
+            vida = 100-self.edad*self.hambre
         elif self.edad >= 50:
-            return 100 - 2 * self.edad / self.peso
+            vida = 100 - 2 * self.edad / self.peso
+        if vida < 0:
+            vida = 0
+        return vida
 
     def __gt__(self, otro):
         return self.obtener_vida() > otro.obtener_vida()
@@ -39,7 +45,10 @@ class DCGotchi(Progragotchi):
         super().__init__(nombre, edad, peso, hambre)
 
     def obtener_vida(self):
-        return 10 * self.peso - 4 * self.edad * self.hambre
+        vida = 10 * self.peso - 4 * self.edad * self.hambre
+        if vida < 0:
+            vida = 0
+        return vida
 
     def __gt__(self, otro):
         return self.obtener_vida() > otro.obtener_vida()
