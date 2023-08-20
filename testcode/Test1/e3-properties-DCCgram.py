@@ -49,7 +49,6 @@ class Usuario:
     def username(self, value):
         self._username = value
         self.__username = self._username
-        return self.__username
 
     @property
     def mail(self):
@@ -62,7 +61,6 @@ class Usuario:
         if 'uc.cl' in value:
             self._mail = value
             self.__mail = self._mail
-        return self.__mail
 
     @property
     def edad(self):
@@ -75,7 +73,6 @@ class Usuario:
         if value >= 18:
             self._edad = value
             self.__edad = self._edad
-        return self.__edad
 
     @property
     def rut(self):
@@ -96,7 +93,6 @@ class Usuario:
         if contador == 1 and len(value) <= 10:
             self._rut = value
             self.__rut = self._rut
-        return self.__rut
 
     def __str__(self) -> str:
         return 'ola'
