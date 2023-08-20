@@ -8,7 +8,8 @@ class Musico:
         self.afinidad = afinidad
 
     def presentarse(self):
-        print(f'¡Hola! Mi nombre es {nombre} y soy {type(self).__name__}.')
+        print(
+            f'¡Hola! Mi nombre es {self.nombre} y soy {type(self).__name__}.')
 
 
 # Completar y modificar si es necesario
@@ -17,12 +18,11 @@ class Cantante(Musico):
         super().__init__(nombre, afinidad)
         self.tono = tono
 
-    @property
     def cantar(self):
         if self.tono == 'Bajo':
             return self.afinidad*2
         elif self.tono == 'Soprano':
-            return self.afinidad*0.5
+            return (self.afinidad * (1/2))
         elif self.tono == 'Tenor':
             return self.afinidad
 
