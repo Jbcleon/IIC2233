@@ -88,5 +88,50 @@ for i in generador:
     de la secuencia cuando se le solicita, y no mantienen todos los elementos de la secuencia en memoria. 
 '''
 
-
 ################################################################################################################
+
+'''
+    Funciones generadoras
+    
+    Las funciones en Python también tienen la posibilidad de funcionar como generadores, con la sentencia yield. El statement yield 
+    es un análogo a return, con ciertas diferencias. Por un lado, yield se encarga de retornar el valor indicado, pero también se asegura
+    que en la próxima llamada a la función, la ejecución parta desde donde se dejó antes.
+'''
+
+print('')
+
+
+def conteo_decreciente(n):
+    print(f"Contando en forma decreciente desde {n}")
+    while n > 0:
+        yield n
+        n -= 1
+
+
+x = conteo_decreciente(10)
+for number in x:
+    print(number)
+
+
+'''
+    El método send() permite enviar un valor hacia el generador, lo que significa que la expresión yield lo recibirá. 
+    El valor enviado puede ser usado para asignarlo a otra variable, por ejemplo v = yield value guardará en la variable v el valor enviado con send().
+'''
+
+
+def funcion_generadora_send():
+    contador = 0
+    while True:
+        valor_recibido = yield contador
+        print("Hemos recibido {}".format(valor_recibido))
+        if valor_recibido is None:  # Consideraremos 0 si nos llega un None
+            valor_recibido = 0
+        print("Sumaremos {} a nuestro contador".format(valor_recibido))
+        contador += valor_recibido  # Sumamos el valor recibido al contador que llevamos
+
+
+generador_send = funcion_generadora_send()
+next(generador_send)
+# a hecho el primer yield, podemos enviarle valores a la función generadora:
+
+generador_send.send(5)
