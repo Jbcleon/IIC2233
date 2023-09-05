@@ -67,4 +67,4 @@ if __name__ == "__main__":
     else:
         print(
             '''Ingresa tu nombre y luego el nombre del tablero 
-            [ pyton3 (Tu nombre) \(Nombre del tablero)]''')
+            [ pyton3 (Tu nombre) (Nombre del tablero)]''')

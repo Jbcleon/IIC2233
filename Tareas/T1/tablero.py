@@ -87,8 +87,6 @@ class Tablero:
         else:
             # Se obtiene el tipo de pieza_explosiva
             tipo: str = elemento_en_celda[0]
-            alcance: int = int(elemento_en_celda[1:])
-            filas, columnas = self.dimensiones
             cantidad_celdas_afectadas = comprobar_celdas_afectadas(
                 self.tablero, tipo, fila, columna)
             return cantidad_celdas_afectadas
