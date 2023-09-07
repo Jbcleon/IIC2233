@@ -102,7 +102,8 @@ if __name__ == "__main__":
         ["-", "-", "-", "-"],
     ]
 
-    intento = obtener_camino(tablero, inicio=[0, 0], fin=[0, 3], camino_actual=[[0, 0]])
+    intento = obtener_camino(tablero, inicio=[0, 0], fin=[
+                             0, 3], camino_actual=[[0, 0]])
     print(intento)  # Hay solución
 
     # Caso 2: desde [0, 0] hasta [3, 3] (de una esquina a otra)
@@ -113,7 +114,8 @@ if __name__ == "__main__":
         ["-", "-", "-", "-"],
     ]
 
-    intento = obtener_camino(tablero, inicio=[0, 0], fin=[3, 3], camino_actual=[[0, 0]])
+    intento = obtener_camino(tablero, inicio=[0, 0], fin=[
+                             3, 3], camino_actual=[[0, 0]])
     print(intento)  # Hay solución
 
     # Caso 3: desde [0, 0] hasta [0, 3] pero hay una pared en la mitad
@@ -124,5 +126,6 @@ if __name__ == "__main__":
         ["-", "N", "-", "-"],
     ]
 
-    intento = obtener_camino(tablero, inicio=[0, 0], fin=[0, 3], camino_actual=[[0, 0]])
+    intento = obtener_camino(tablero, inicio=[0, 0], fin=[
+                             0, 3], camino_actual=[[0, 0]])
     print(intento)  # No hay solución
