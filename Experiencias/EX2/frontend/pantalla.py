@@ -47,19 +47,21 @@ class VentanaPantalla(QWidget):
         ''')
 
     def actualizar_volumen(self, nuevo_volumen: int) -> None:
-        # Cambiamos el texto
-        # TODO: COMPLETAR
+        self.volumen.setText(f'Volumen: {nuevo_volumen}')
+        self.volumen.resize(self.volumen.sizeHint())
 
         # Actualizamos la barra
         self.volumen_barra.setValue(nuevo_volumen)
 
     def actualizar_canal(self, nuevo_canal: int) -> None:
-        # Actualizamos el texto
-        # TODO: COMPLETAR
+        self.volumen.setText(f'Canal: #{nuevo_canal}')
+        self.volumen.resize(self.canal.sizeHint())
 
-        # Cargamos, rescalamos y cambiamos la imagen
-        # TODO: COMPLETAR
-        pass
+        pixeles = QPixmap(os.path.join(
+            'frontend', 'assets', f'{nuevo_canal}.png'))
+        pixeles = pixeles.scaled(
+            *self.porte, Qt.AspectRatioMode.KeepAspectRatioByExpanding)
+        self.imagen.setPixmap(pixeles)
 
     def prender_apagar(self, encendido: bool) -> None:
         if encendido:

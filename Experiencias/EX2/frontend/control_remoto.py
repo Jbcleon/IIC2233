@@ -127,7 +127,7 @@ class VentanaControlRemoto(QWidget):
     def actualizar_volumen(self) -> None:
         sender = self.sender()
         identificador = sender.text()
-        self.senal_canal.emit(identificador)
+        self.senal_volumen.emit(identificador)
         print('ACTUALIZAR VOLUMEN', identificador)
 
 
