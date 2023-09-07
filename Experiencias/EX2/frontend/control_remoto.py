@@ -18,16 +18,16 @@ class VentanaControlRemoto(QWidget):
 
     def inicializa_gui(self) -> None:
         self.generar_botones()
-        # self.generar_layout()
-        # self.conectar_botones()
-        # self.agregar_estilo()
+        self.generar_layout()
+        self.conectar_botones()
+        self.agregar_estilo()
 
         self.setWindowTitle('Control remoto')
         self.move(800, 100)
 
     def generar_botones(self) -> None:
         # Botón encendido/apagado
-        self.on_off = None  # TODO: COMPLETAR
+        self.on_off = QPushButton('I/O', self)
 
         # Botones de volumen
         self.volumen = [
@@ -42,8 +42,8 @@ class VentanaControlRemoto(QWidget):
         ]
 
         # Botones de números
-        self.numeros = []
-        # TODO: COMPLETAR
+        self.numeros = [QPushButton(str(numero), self)
+                        for numero in range(1, 10)]
 
     def generar_layout(self) -> None:
         # Generamos el layout principal
@@ -51,9 +51,8 @@ class VentanaControlRemoto(QWidget):
 
         # Generamos un layout para los botones centrales
         hbox = QHBoxLayout()
-        # TODO: COMPLETAR
-        # self.generar_layout_subir_bajar(self.volumen, 'Vol')
-        # self.generar_layout_subir_bajar(self.canales, 'Canal')
+        hbox.addLayout(self.generar_layout_subir_bajar(self.volumen, 'Vol'))
+        hbox.addLayout(self.generar_layout_subir_bajar(self.canales, 'Canal'))
 
         # Agregamos los botones al layout principal
         vbox.addWidget(self.on_off)
@@ -120,12 +119,16 @@ class VentanaControlRemoto(QWidget):
         self.on_off.clicked.connect(self.senal_encendido.emit)
 
     def actualizar_canal(self) -> None:
-        # TODO: COMPLETAR
-        pass
+        sender = self.sender()
+        identificador = sender.text()
+        self.senal_canal.emit(identificador)
+        print('ACTUALIZAR CANAL', identificador)
 
     def actualizar_volumen(self) -> None:
-        # TODO: COMPLETAR
-        pass
+        sender = self.sender()
+        identificador = sender.text()
+        self.senal_canal.emit(identificador)
+        print('ACTUALIZAR VOLUMEN', identificador)
 
 
 if __name__ == '__main__':
