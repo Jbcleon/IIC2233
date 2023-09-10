@@ -16,7 +16,6 @@ class MiEspacio(QWidget):
         '''Se define el tamaño de la ventana'''
         self.setGeometry(100, 100, 300, 300)
         self.labelimagen = QLabel(self)
-        self.labelimagen.setGeometry(50, 50, 100, 100)
 
         '''Se crea la imagen para regarla a la laypr vertical'''
         '''¨Primero se crea la ruta'''
@@ -44,11 +43,19 @@ class MiEspacio(QWidget):
         self.boton = QPushButton('&Ingresar', self)
         self.boton.resize(self.boton.sizeHint())
 
+        hboximagen = QHBoxLayout()
+        hboximagen.stretch(5)
+        hboximagen.addWidget(self.labelimagen)
+        hboximagen.stretch(5)
         '''Se crea una layout vertical'''
         vbox = QVBoxLayout()
         vbox.addStretch(1)
+        vbox.stretch(5)
+        vbox.addLayout(hboximagen)
+        vbox.stretch(5)
         vbox.addLayout(self.grilla)
         vbox.addWidget(self.boton)
+        vbox.stretch(1)
 
         self.setLayout(vbox)
         self.setWindowTitle('Inicio Sesión a MiEspacio')
