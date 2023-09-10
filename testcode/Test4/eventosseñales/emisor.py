@@ -5,17 +5,13 @@ from PyQt6.QtCore import QCoreApplication
 
 
 class MiVentana(QWidget):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+    def __init__(self, *args, **kargs) -> None:
+        super().__init__(*args, **kargs)
         self.init_gui()
 
     def init_gui(self):
-        self.label1 = QLabel('Status: -', self)
+        self.label1 = QLabel('Status:', self)
 
-        """
-        El evento de cada botón es conectado con su slot. En este caso es 
-        el mismo método boton_callback().
-        """
         self.boton1 = QPushButton('&Boton 1', self)
         self.boton1.resize(self.boton1.sizeHint())
         self.boton1.clicked.connect(self.boton_clickeado)
@@ -46,12 +42,11 @@ class MiVentana(QWidget):
         self.setGeometry(200, 100, 300, 200)
         self.setWindowTitle('Sender')
 
+    '''Se define laa función boton_clickeado'''
+
     def boton_clickeado(self):
-        # Esta función registra el objeto que envía la señal del evento
-        # y lo refleja mediante el método sender() en label3.
         sender = self.sender()
         self.label1.setText(f'Status: presionado botón {sender.text()}')
-        self.label1.repaint()
         self.label1.resize(self.label1.sizeHint())
 
 
